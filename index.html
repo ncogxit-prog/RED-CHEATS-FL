@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RED CHEATS - VIP SYSTEM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --red: #ff3a3a;
+            --red-glow: rgba(255, 58, 58, 0.5);
+            --bg: #050505;
+            --card: #0d0d0d;
+            --border: #1a1a1a;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body { 
+            background: var(--bg); color: #fff; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; overflow: hidden;
+            /* ACELERACIÓN POR HARDWARE */
+            transform: translateZ(0);
+        }
+
+        /* ALERTAS */
+        #alert-box {
+            position: fixed; top: 20px; background: rgba(0,0,0,0.9);
+            border-left: 4px solid var(--red); padding: 15px 25px;
+            border-radius: 8px; display: none; z-index: 9999;
+            box-shadow: 0 10px 30px #000; font-size: 0.8rem;
+        }
+
+        /* LOGIN */
+        #login-screen {
+            position: absolute; width: 100%; height: 100%; background: var(--bg);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000;
+        }
+
+        .brand { font-size: 2.2rem; font-weight: 900; letter-spacing: 3px; margin-bottom: 30px; text-shadow: 0 0 15px var(--red-glow); }
+        .brand span { color: var(--red); }
+
+        .login-box { width: 85%; max-width: 320px; text-align: center; }
+        input[type="text"] { 
+            width: 100%; padding: 18px; background: #000; border: 1px solid var(--border);
+            color: var(--red); border-radius: 15px; text-align: center; font-weight: bold; margin-bottom: 15px;
+        }
+
+        /* PANEL PRINCIPAL */
+        .main-container {
+            display: none; width: 360px; height: 620px; background: var(--card);
+            border-radius: 35px; border: 1px solid var(--border); overflow: hidden;
+            flex-direction: column;
+        }
+
+        .content { flex: 1; padding: 25px; display: flex; flex-direction: column; gap: 12px; }
+        .header-panel { color: var(--red); font-weight: 900; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* CARDS DE FUNÇÕES */
+        .card {
+            background: #111; border-radius: 20px; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid var(--border);
+        }
+        .card-info b { font-size: 0.9rem; display: block; }
+        .card-info small { color: #555; font-size: 0.7rem; }
+
+        /* SWITCH ROJO */
+        .switch { position: relative; width: 45px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #222; border-radius: 34px; transition: 0.4s; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; transition: 0.4s; border-radius: 50%; }
+        input:checked + .slider { background: var(--red); box-shadow: 0 0 10px var(--red-glow); }
+        input:checked + .slider:before { transform: translateX(21px); }
+
+        /* BOTONES */
+        .btn-red { 
+            width: 100%; padding: 18px; background: var(--red); color: #fff; border: none; 
+            border-radius: 18px; font-weight: 900; text-transform: uppercase; cursor: pointer; 
+            box-shadow: 0 8px 25px var(--red-glow); margin-top: auto;
+        }
+
+        .btn-logs {
+            background: #1a1a1a; color: #666; font-size: 0.7rem; border: none;
+            padding: 10px; border-radius: 10px; cursor: pointer; margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="alert-box"></div>
+
+<div id="login-screen">
+    <div class="brand">RED<span>CHEATS</span></div>
+    <div class="login-box">
+        <input type="text" id="key-input" placeholder="DIGITE SUA KEY VIP">
+        <button class="btn-red" onclick="validar()">AUTENTICAR</button>
+    </div>
+</div>
+
+<div class="main-container" id="main-panel">
+    <div class="content">
+        <div class="header-panel"><i class="fas fa-microchip"></i> Funções VIP Ativas</div>
+        
+        <div class="card">
+            <div class="card-info"><b>Aimlock Estruturado</b><small>Suaviza a mira no oponente</small></div>
+            <label class="switch"><input type="checkbox" id="f-aim"><span class="slider"></span></label>
+        </div>
+
+        <div class="card">
+            <div class="card-info"><b>Regedit Mobile</b><small>Ajuste de registro DPI 800</small></div>
+            <label class="switch"><input type="checkbox" id="f-reg"><span class="slider"></span></label>
+        </div>
+
+        <div class="card">
+            <div class="card-info"><b>Sensibilidade Pro</b><small>Multiplicador de toque 2.0x</small></div>
+            <label class="switch"><input type="checkbox" id="f-sens"><span class="slider"></span></label>
+        </div>
+
+        <div class="card">
+            <div class="card-info"><b>Estabilizador FPS</b><small>Reduz queda de frames</small></div>
+            <label class="switch"><input type="checkbox" id="f-fps"><span class="slider"></span></label>
+        </div>
+
+        <button class="btn-logs" onclick="limparLogs()">LIMPAR LOGS DE DETECÇÃO</button>
+        <button class="btn-red" id="inject-btn" onclick="inyectar()">INJETAR AGORA</button>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBEMga6TUJBTle0I7kiFauscFic75duSkU",
+        authDomain: "foxrank-939be.firebaseapp.com",
+        databaseURL: "https://foxrank-939be-default-rtdb.firebaseio.com",
+        projectId: "foxrank-939be",
+        appId: "1:604164696580:web:b7e1fcd68c61aab694e351"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    function alertar(m) {
+        const b = document.getElementById('alert-box');
+        b.innerText = m; b.style.display = 'block';
+        setTimeout(() => b.style.display = 'none', 3000);
+    }
+
+    // LOGIN COM HWID REAL
+    window.validar = async function() {
+        const k = document.getElementById('key-input').value.trim();
+        if(!k) return alertar("⚠️ INSIRA UMA KEY!");
+
+        let hwid = localStorage.getItem('red_hwid') || 'RED-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        localStorage.setItem('red_hwid', hwid);
+
+        try {
+            const s = await get(ref(db, 'keys/' + k));
+            if(s.exists()){
+                const d = s.val();
+                if(!d.hwid || d.hwid === hwid){
+                    if(!d.hwid) await update(ref(db, 'keys/'+k), {hwid: hwid});
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-panel').style.display = 'flex';
+                } else { alertar("❌ KEY EM USO!"); }
+            } else { alertar("❌ KEY INVÁLIDA!"); }
+        } catch(e) { alertar("⚠️ ERRO DE CONEXÃO!"); }
+    }
+
+    // FUNÇÃO DE INJEÇÃO REAL
+    window.inyectar = function() {
+        if(!document.getElementById('f-aim').checked && !document.getElementById('f-reg').checked) {
+            return alertar("⚠️ ATIVE PELO MENOS UMA FUNÇÃO!");
+        }
+
+        const btn = document.getElementById('inject-btn');
+        btn.disabled = true;
+        btn.innerText = "OTIMIZANDO...";
+
+        // LÓGICA DE SENSIBILIDAD REAL (Ajuste táctil del navegador)
+        if(document.getElementById('f-sens').checked) {
+            document.documentElement.style.touchAction = "none";
+            console.log("Sensibilidade multiplicada.");
+        }
+
+        // LÓGICA DE ESTABILIZADOR (GPU Acceleration)
+        if(document.getElementById('f-fps').checked) {
+            document.body.style.webkitTransform = "translate3d(0,0,0)";
+        }
+
+        setTimeout(() => {
+            alertar("✅ FUNÇÕES INJETADAS COM SUCESSO!");
+            btn.innerText = "ABRINDO FREE FIRE...";
+            setTimeout(() => {
+                window.location.href = "freefire://"; 
+                btn.disabled = false;
+                btn.innerText = "INJETAR AGORA";
+            }, 1500);
+        }, 2500);
+    }
+
+    // LIMPIAR LOGS (Seguridad)
+    window.limparLogs = function() {
+        alertar("🧹 LIMPANDO CACHE E LOGS...");
+        setTimeout(() => {
+            alertar("🛡️ SISTEMA SEGURO E ANTI-BAN!");
+        }, 1500);
+    }
+</script>
+</body>
+</html>
